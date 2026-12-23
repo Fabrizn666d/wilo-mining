@@ -1,0 +1,90 @@
+/* Acceso de demostración */
+.access{margin:0;padding:0;min-height:100svh;max-width:none;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(480px,1fr);gap:0;background:var(--paper)}
+.mineArt{isolation:isolate;position:relative;display:flex;flex-direction:column;justify-content:space-between;color:white;overflow:hidden;min-height:100%;padding:clamp(36px,4.1vw,78px);background:#132e3b url("assets/veta-sur.webp") 56% 52% / cover no-repeat}
+.mineArt:before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#041f34a8 0%,#08203233 30%,transparent 57%),linear-gradient(0deg,#02192ee8 0%,#06233783 15%,transparent 43%);z-index:-1}
+.mineBrand,.location,.accessTop,.accessMark,.loginControl,.pinLine,.demoText,.accessBottom,.actor,.smallcaps{display:flex;align-items:center}
+.mineBrand{gap:13px;font-size:clamp(1.6rem,2.15vw,2.75rem);letter-spacing:-.05em;font-weight:680;line-height:1.16;overflow-wrap:anywhere}
+.mineBrand img{width:clamp(46px,4.6vw,90px);max-height:58px;object-fit:contain}
+.mineCaption{position:relative;padding-bottom:5px;letter-spacing:-.03em}
+.smallcaps{font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;font-weight:620;gap:12px}
+.smallcaps:before{content:"";width:32px;height:2px;background:#6ce6d2;border-radius:2px}
+.mineCaption h2{font-size:clamp(3rem,4.4vw,5.8rem);letter-spacing:-.056em;line-height:1.1;margin:12px 0 20px;font-weight:655}
+.location{gap:9px;font-weight:500;flex-wrap:wrap;font-size:1rem;color:#f1f7fe}
+.pipe{height:16px;width:1px;background:#ffffff6e;margin-inline:7px}
+.accessPanel{display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:24px;padding:clamp(26px,2.4vw,50px) clamp(30px,3.55vw,82px) clamp(23px,2.3vw,45px);background:var(--paper)}
+.accessTop,.accessBottom,.pinLine{width:100%;justify-content:space-between}
+.accessTop .iconbtn{background:var(--soft);border:1px solid var(--border);border-radius:10px;height:40px;width:40px}
+.accessMark{gap:10px;font-size:1.13rem;letter-spacing:-.04em}
+.accessMark b{font-weight:710}
+.accessMark span{border-radius:6px;background:var(--mark);padding:3px 8px;font-size:.77rem;color:var(--deep);font-weight:620;letter-spacing:0}
+[data-theme=noche] .accessMark span{color:#94e6de}
+.accessForm{width:min(415px,100%);gap:20px;margin:10px 0}
+.welcome h1{font-size:clamp(2.15rem,2.55vw,3rem);font-weight:705;line-height:1.25}
+.welcome p{margin-top:7px;color:var(--mute);font-size:1rem}
+.roles{display:grid;grid-template-columns:1.35fr 1fr 1fr;padding:5px;gap:3px;background:var(--bg);border-radius:12px;margin:3px 0}
+.roleChoice{flex-direction:column;gap:6px;padding:10px 2px 9px;color:var(--mute);font-size:.875rem;border-radius:9px;border:1px solid transparent}
+.roleChoice:hover{color:var(--ink);background:var(--soft)}
+.roleChoice[aria-pressed=true]{font-weight:655;color:var(--deep);background:var(--paper);border-color:color-mix(in srgb,var(--accent) 50%,var(--paper));box-shadow:0 2px 7px #04183310}
+[data-theme=noche] .roleChoice[aria-pressed=true]{color:#7ee5d9}
+.loginGroup{display:grid;gap:7px;font-size:.92rem;font-weight:570}
+.pinLine .link{font-size:.86rem}
+.loginControl,.actor{height:51px;border:1px solid var(--border);border-radius:10px;background:var(--paper);color:var(--mute);position:relative;gap:10px;padding:0 14px;box-shadow:0 1px 2px #04243d05}
+.loginControl:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--mark)}
+.loginControl input,.loginControl select,.actor input{background:transparent;color:var(--ink);border:none;appearance:none;min-width:0;outline:none;width:100%;height:100%;font-size:1rem;font-weight:470;padding:0}
+.loginControl select{position:absolute;inset:0;padding:0 43px;cursor:pointer}
+.loginControl>svg:last-child{margin-left:auto;pointer-events:none}
+.loginControl .iconbtn{margin-right:-7px}
+#demoPin{letter-spacing:.18em}
+.actor{background:var(--soft);padding-inline:11px;gap:10px;min-width:0}
+.actor input{flex:1 1 0;width:0}
+.actor small{font-size:.84rem;font-weight:490}
+.actor img,.actorInitials{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.actorInitials{display:grid;place-items:center;color:var(--body);background:var(--mark);font-weight:630;font-size:.82rem}
+.loginSubmit{width:100%;min-height:51px;font-size:1rem;border-radius:10px;margin-top:4px;background:linear-gradient(115deg,var(--accent),var(--deep));box-shadow:0 3px 7px #03251e13}
+.demoText{font-size:.86rem;line-height:1.45;justify-content:center;gap:7px;color:var(--mute);font-weight:420;margin-top:-4px}
+.accessBottom{color:var(--mute);font-size:.85rem}
+.accessBottom button{font-weight:500;gap:6px}
+.accessBottom button:hover{color:var(--ink)}
+@media(min-width:781px) and (max-height:810px){
+ .accessPanel{padding-block:17px;gap:16px}
+ .accessForm{gap:14px;margin:0}
+ .roleChoice{padding-block:7px;gap:4px}
+ .actor,.loginControl,.loginSubmit{height:46px;min-height:46px}
+ .welcome p{margin-top:3px}
+}
+@media(max-width:1010px) and (min-width:781px){.access{grid-template-columns:minmax(0,1fr) 460px}.accessPanel{padding-inline:32px}.mineArt{padding:28px}}
+@media(max-width:780px){
+ .access{display:flex;flex-direction:column;align-items:stretch}
+ .mineArt{height:clamp(148px,23svh,220px);min-height:0;flex-shrink:0;background-position:50% 51%;padding:22px 25px}
+ .mineBrand{font-size:1.53rem;gap:9px}
+ .mineBrand img{width:44px;max-height:34px}
+ .mineCaption{padding-bottom:0}
+ .mineCaption .smallcaps,.mineCaption .location{display:none}
+ .mineCaption h2{font-size:1.07rem;letter-spacing:-.02em;font-weight:550;margin:0}
+ .mineCaption h2:before{content:"Unidad minera · ";font-weight:450}
+ .accessPanel{flex:1;gap:24px;padding:25px max(22px,5.45vw) 20px}
+ .accessForm{gap:15px;margin:0}
+ .welcome h1{font-size:1.9rem}
+ .welcome p{font-size:.94rem;margin-top:4px}
+ .roleChoice{padding-block:8px;gap:4px}
+ .accessTop{position:absolute;top:21px;right:20px;width:auto}
+ .accessMark{display:none}
+ .accessTop .iconbtn{background:#06213577;color:white;border-color:#ffffff40;border-radius:50%}
+ .accessBottom{max-width:415px}
+ .loginControl,.actor{height:47px}
+ .loginSubmit{min-height:47px}
+ .actor small{font-size:.79rem}
+ .demoText{font-size:.815rem;text-align:left}
+ .mineBrand{max-width:calc(100% - 50px)}
+}
+@media(max-width:390px){
+ .accessPanel{padding-inline:16px}
+ .actor{gap:7px;padding-inline:9px}
+ .actor input{font-size:.93rem}
+ .actor small{font-size:.76rem}
+ .roleChoice{font-size:.8rem}
+ .loginGroup{font-size:.88rem}
+ .welcome p{font-size:.883rem}
+}
+@media(max-height:700px) and (max-width:780px){.mineArt{height:123px}.accessForm{gap:12px}}
+

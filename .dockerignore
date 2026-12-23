@@ -1,0 +1,12 @@
+*
+!package*.json
+!db/
+!public/
+!scripts/
+!server/
+**/.env
+**/.env.*
+**/.secrets
+**/*.wmbak
+**/*.wmbak.tmp
+**/*.log

@@ -1,0 +1,31 @@
+{
+  "id": "/offline.html",
+  "name": "Wilo Mining · Libreta de campo",
+  "short_name": "Wilo Mining",
+  "lang": "es-PE",
+  "start_url": "/offline.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f0f5fa",
+  "theme_color": "#0b2135",
+  "icons": [
+    {
+      "src": "/assets/field-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/field-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/cerro.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

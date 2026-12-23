@@ -1,0 +1,48 @@
+.setupHero{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px;background:linear-gradient(115deg,var(--paper) 30%,var(--soft));border-top:3px solid var(--accent)}
+.setupHeroText{min-width:0}
+.setupHero h2{font-size:1.8rem;line-height:1.15;margin:12px 0 9px}
+.setupHero p{max-width:650px;color:var(--mute);font-size:.94rem}
+.setupFlag{display:inline-flex;gap:7px;align-items:center;color:var(--accent);font-size:.8rem;font-weight:650}
+.setupMeta{display:flex;align-items:center;gap:7px;color:var(--mute);font-size:.85rem;margin-top:18px;flex-wrap:wrap}
+.setupProgress{display:flex;flex-direction:column;gap:6px;min-width:185px;border-left:1px solid var(--border);padding-left:25px}
+.setupProgress span{color:var(--mute);font-size:.7rem;font-weight:700;letter-spacing:.08em}
+.setupProgress strong{font-size:1.5rem}
+.setupProgress small{color:var(--mute);font-size:.8rem}
+.setupSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-block:var(--gap)}
+.setupStep{padding:20px;display:flex;flex-direction:column;gap:12px}
+.setupStepTop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.setupStep h2,.setupImports h2,.setupChecks h2{font-size:1.07rem}
+.setupStep p,.setupChecks p{color:var(--mute);font-size:.88rem;flex:1}
+.setupStep .btn{justify-content:space-between;margin-top:5px}
+.setupIcon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;background:var(--mark);color:var(--accent);border-radius:11px}
+.setupImports{padding:0;margin-bottom:var(--gap);overflow:hidden}
+.setupImports .sectiontitle{padding:20px 24px;gap:10px;border-bottom:1px solid var(--border)}
+.setupImports .sectiontitle p{font-size:.84rem;margin-top:4px}
+.setupData{padding:0 24px}
+.setupImport{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:21px 0}
+.setupImport+.setupImport{border-top:1px solid var(--border)}
+.setupImport h3{font-size:1rem;margin-bottom:3px}
+.setupImport p{font-size:.85rem;color:var(--mute);margin-bottom:5px}
+.setupImport small{font-size:.78rem;color:var(--mute)}
+.setupNote{display:flex;align-items:flex-start;gap:9px;font-size:.82rem;color:var(--mute);background:var(--soft);padding:14px 24px;border-top:1px solid var(--border)}
+.setupEmpty{padding:32px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--mute);font-size:.86rem}
+.setupEmpty b{color:var(--ink);font-size:.92rem}
+.setupChecks{padding:22px;display:grid;grid-template-columns:1fr 1.5fr;gap:18px;align-items:center}
+.setupChecks p{margin-top:7px}
+.setupChecks ul{margin:0;padding-left:20px;color:var(--mute);font-size:.85rem}
+.setupChecks li+li{margin-top:6px}
+.setupReview{max-height:45vh;overflow:auto;margin:14px 0;border:1px solid var(--border);border-radius:8px}
+.setupReview table{min-width:100%;width:max-content;font-size:.8rem}
+.setupReview td{max-width:230px;white-space:normal;overflow-wrap:anywhere}
+.setupReview thead{position:sticky;top:0;background:var(--soft);z-index:1}
+.setupReview .badRow{color:#c84e55;font-weight:600}
+.setupReview .goodRow{color:var(--accent);font-weight:600}
+#setupCSV{width:100%;resize:vertical;padding:10px;border:1px solid var(--border);border-radius:7px;background:var(--paper);color:var(--ink);font:inherit;font-size:.85rem}
+.neutralBrand{display:inline-flex;align-items:center;justify-content:center;background:var(--mark);color:var(--accent);border-radius:9px;flex:none}
+@media(max-width:1120px){.setupSteps{grid-template-columns:repeat(2,minmax(0,1fr))}.setupStep:last-child{grid-column:1/-1}.setupImport{grid-template-columns:auto 1fr auto}.setupImport .primary{grid-column:3;grid-row:2}.setupImport>div{grid-row:span 2}.setupImport .setupIcon{align-self:start}}
+@media(max-width:700px){.setupHero{padding:20px;flex-direction:column;align-items:stretch}.setupProgress{border-left:0;border-top:1px solid var(--border);padding:14px 0 0;min-width:0}.setupSteps{grid-template-columns:1fr}.setupImport{grid-template-columns:auto minmax(0,1fr);gap:11px}.setupImport>div{grid-row:auto}.setupImport .primary{grid-column:auto;grid-row:auto}.setupImport .btn{justify-content:center}.setupData,.setupNote,.setupImports .sectiontitle{padding-inline:15px}.setupChecks{grid-template-columns:1fr}}
+
+
+.drawerModal.setupReviewModal{width:min(920px,96vw)}
+.setupReview td:nth-child(2){min-width:100px}
+@media(max-width:700px){.drawerModal.setupReviewModal{width:100%}}

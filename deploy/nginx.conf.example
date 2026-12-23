@@ -1,0 +1,52 @@
+# Template only; adapt domain and certificate paths. Install in Nginx http context.
+# The container listens exclusively on the VPS loopback address.
+limit_req_zone $binary_remote_addr zone=wilo_login:10m rate=6r/m;
+limit_req_zone $binary_remote_addr zone=wilo_api:10m rate=10r/s;
+
+server {
+    listen 80;
+    server_name minera.example.test;
+    return 301 https://$server_name$request_uri;
+}
+server {
+    listen 443 ssl;
+    server_name minera.example.test;
+    ssl_certificate /etc/letsencrypt/live/minera.example.test/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/minera.example.test/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    client_max_body_size 900k;
+    client_body_timeout 20s;
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options DENY always;
+    add_header Referrer-Policy same-origin always;
+
+    location = /healthz {
+        allow 127.0.0.1;
+        allow ::1;
+        deny all;
+        proxy_pass http://127.0.0.1:3000;
+    }
+    location = /api/login {
+        limit_req zone=wilo_login burst=6 nodelay;
+        limit_req_status 429;
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 30s;
+    }
+    location /api/ {
+        limit_req zone=wilo_api burst=40 nodelay;
+        limit_req_status 429;
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 60s;
+    }
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+}

@@ -1,0 +1,47 @@
+/* Módulos de recursos: mismos tokens de marca y modos del ERP. */
+.opKpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:var(--gap)}
+.opKpi{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;padding:17px 19px;gap:9px;min-height:131px}
+button.opKpi:hover{border-color:var(--accent);box-shadow:0 3px 15px #0d564915}
+.opKpiTop{display:flex;align-items:center;gap:9px;color:var(--body);font-size:.91rem;font-weight:580}
+.opKpiIcon{display:grid;place-items:center;width:35px;height:35px;border-radius:9px;background:var(--mark);color:var(--icon-tint)}
+.opValue{font-weight:720;font-size:clamp(1.35rem,2vw,1.95rem);line-height:1.17;letter-spacing:-.045em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.opKpi small{font-size:.84rem;color:var(--mute)}
+.opOverview{display:flex;flex-direction:column;gap:13px}
+.opOverviewHead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px}
+.opOverviewHead h2{font-size:1.11rem}
+.opOverview .opKpi{min-height:118px}
+.opPanel .sectiontitle{border-bottom:1px solid var(--border2)}
+.opSearch{justify-content:space-between;flex-wrap:wrap;gap:12px}
+.opSearch .inputsearch{width:min(100%,450px)}
+.opTable td,.opTable th{padding-inline:clamp(12px,1.2vw,22px);font-variant-numeric:tabular-nums}
+.opTable th{white-space:nowrap}
+.opTable td b{font-weight:660}
+.opTable td small{font-size:.82rem;margin-top:3px;white-space:normal;overflow-wrap:anywhere}
+.opTable .tlink{text-align:left;justify-content:flex-start}
+.opTable .tlink svg{color:var(--icon-tint)}
+.opTable .tlink:hover{color:var(--icon-tint)}
+.opTable tbody tr{cursor:default}
+.opStatus{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;border-radius:7px;padding:5px 8px;font-size:.82rem;font-weight:600;white-space:nowrap}
+.opStatus i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.opStatus.fine{background:var(--mark);color:var(--icon-tint)}
+.opStatus.watch,.opStatus.danger{color:#a42c40;background:#fff0f1}
+[data-theme=noche] .opStatus.watch,[data-theme=noche] .opStatus.danger{color:#ffb4bd;background:#592c39}
+.movement{font-weight:640;color:var(--icon-tint)}
+.movement.out{color:var(--body)}
+.opDetailHero{padding:18px;background:var(--soft);border:1px solid var(--border);border-radius:13px;display:grid;justify-items:start;gap:8px;margin-bottom:17px}
+.opDetailHero strong{font-size:2rem;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.opDetailHero h2{font-size:1.23rem}
+.opBtns{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+td .opBtns{margin:0}
+.opBtns .btn,.opBtns .link{white-space:nowrap}
+.drawerModal .opTable{border:1px solid var(--border);border-radius:9px;margin-top:12px;max-height:55dvh}
+.drawerModal .opTable table{min-width:520px}
+.drawerModal .opTable td,.drawerModal .opTable th{padding:10px}
+.costBar{padding:12px clamp(16px,2vw,26px)}
+.costBar>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.94rem;margin-bottom:7px}
+.costTrack{height:12px;background:var(--soft);border-radius:5px;overflow:hidden}
+.costTrack i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--accent),var(--teal))}
+.costBar:last-child{padding-bottom:22px}
+@media(min-width:821px){aside nav .navlink{height:37px;font-size:.91rem;margin:0}.navlabel{margin:13px 12px 4px}.asidefoot{padding-top:12px}.wilo{margin:11px 14px 15px}}
+@media(max-width:760px){.opKpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.opKpi{padding:12px;min-height:115px}.opKpiTop{font-size:.82rem;gap:6px}.opKpiIcon{width:29px;height:29px;flex-shrink:0}.opKpiIcon svg{width:16px;height:16px}.opValue{font-size:1.25rem}.opKpi small{font-size:.78rem}.opOverviewHead small{font-size:.8rem}.opSearch small{font-size:.8rem}.opTable td{padding:5px 10px}.opTable .opStatus{font-size:.76rem}.drawerModal .opTable table{min-width:0}.drawerModal .opTable{max-height:none;overflow:visible}.costBar>div:first-child{font-size:.86rem}.opBtns .btn{font-size:.86rem}}
+

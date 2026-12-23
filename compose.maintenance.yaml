@@ -1,0 +1,25 @@
+# Optional: use together with compose.yaml only after provisioning the secret file.
+services:
+  maintenance:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      web:
+        condition: service_healthy
+    command: ["node","scripts/maintenance.mjs","loop","/backups"]
+    volumes:
+      - respaldos:/backups
+    secrets:
+      - backup_phrase
+    environment:
+      DATABASE_URL: postgresql://wilo:${WILO_DB_PASSWORD:?Falta la clave de PostgreSQL}@postgres:5432/minera
+      WILO_BACKUP_SECRET_FILE: /run/secrets/backup_phrase
+      WILO_BACKUP_INTERVAL_MINUTES: ${WILO_BACKUP_INTERVAL_MINUTES:-360}
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+secrets:
+  backup_phrase:
+    file: ${WILO_BACKUP_SECRET_FILE:?Indica ruta del archivo de frase}
