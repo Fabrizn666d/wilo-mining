@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.dev.vars
+*.log
+
+.env.*
+deploy.env
+
+.wilo-preview-offline
+
+*.wmbak
+*.wmbak.tmp
+.secrets/
+
+# Copias independientes del historial Git
+*.bundle
